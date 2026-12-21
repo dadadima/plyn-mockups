@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Płyń mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root { color-scheme: dark; --page: #121316; --raise: #1a1b1f; --ink: #f7fafc; --ink-2: #b8bfcc; --ink-3: #8d929c; --rule: rgba(247, 250, 252, 0.09); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 "Inter", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 64px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
+.eyebrow { font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font: 700 clamp(36px, 6vw, 56px)/1.05 "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.02em; margin: 14px 0 12px; }
+p { color: var(--ink-2); margin: 0; max-width: 60ch; }
+ul { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid var(--rule); }
+li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 18px 4px; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+li a:hover, li a:focus-visible { background: var(--raise); outline: none; }
+li b { font-weight: 600; font-size: 18px; }
+li span { color: var(--ink-2); font-size: 15px; grid-column: 1; }
+li time { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 500 12px "JetBrains Mono", ui-monospace, monospace; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Temporary · for discussion</div>
+  <h1>Płyń mockups</h1>
+  <p>Design mockups for features proposed in <a href="https://github.com/plyn-tv/plyn/discussions" style="color:inherit">plyn-tv/plyn discussions</a>. Drawn in HTML at the TV's 1920 × 1080; nothing here is the shipped app.</p>
+  <ul>
+    <li><a href="discover/"><b>Discover</b><span>Browse the Plex catalog by season, service, year, awards and anime, and add to the Watchlist. Discussion #1659.</span><time datetime="2026-12-21">2026-12-21</time></a></li>
+  </ul>
+</div>
+</body>
+</html>
