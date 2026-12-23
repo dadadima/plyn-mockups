@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Płyń Discover v2 screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Renders every v2 screen at 1920 x 1080. #shot-<id> shows one screen alone (used to export the review images). */
+:root { color-scheme: dark; --ground: #2a2a2c; --ink: #f7fafc; --ink-2: #b8bfcc; --ink-3: #8d929c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #121316; color: var(--ink); font-family: "Inter", system-ui, sans-serif; }
+.list { display: grid; gap: 40px; padding: 40px; }
+.list h2 { margin: 0 0 10px; font: 600 20px/1.3 "Inter", sans-serif; color: var(--ink-2); }
+.frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+
+.scr { position: absolute; inset: 0; background: var(--ground); color: var(--ink); overflow: hidden; }
+.scr * { position: absolute; }
+.scr br { position: static; }
+.ic { display: inline-grid; place-items: center; position: static !important; flex: none; }
+.ic svg { position: static !important; width: 100%; height: 100%; display: block; }
+
+/* top bar */
+.chip { left: 96px; top: 54px; width: 76px; height: 76px; border-radius: 50%; background: rgba(0, 0, 0, 0.28); border: 2px solid rgba(255, 255, 255, 0.14); display: grid; place-items: center; color: #dbe0eb; }
+.strip { left: 50%; top: 54px; transform: translateX(-50%); height: 76px; border-radius: 38px; display: flex; align-items: center; gap: 2px; padding: 0 8px 0 10px; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.1); }
+.strip > span { position: static; }
+.tab { padding: 0 26px; font-size: 30px; color: #dbe0eb; font-weight: 500; height: 60px; display: flex; align-items: center; }
+.tabi { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #dbe0eb; margin-left: 10px; }
+.tabi.cur { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.capsule { left: 76px; top: 48px; height: 54px; padding: 0 26px; border-radius: 27px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); color: #dbe0eb; font-size: 26px; display: flex; align-items: center; white-space: nowrap; }
+.topfade { left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(var(--ground) 0, var(--ground) 80px, rgba(42, 42, 44, 0) 160px); }
+
+/* page header: the Library's row (ui::page_header), top 148, text edges x 96 and x 1771 */
+.ph { left: 76px; right: 129px; top: 148px; height: 56px; display: flex; align-items: center; }
+.ph * { position: static; }
+.ph .grp { display: flex; align-items: center; gap: 8px; }
+.ph .gap { flex: 1; }
+.ph .it { height: 56px; padding: 0 20px; border-radius: 28px; display: flex; align-items: center; gap: 10px; font-size: 30px; color: #dbe0eb; white-space: nowrap; }
+.ph .it.title { color: #f7fafc; font-weight: 500; }
+.ph .it.sel { background: rgba(255, 255, 255, 0.1); color: #f7fafc; }
+.ph .it.foc { background: #f7fafc; color: #141416; }
+.ph .it.quiet { color: #b8bfcc; }
+.ph .crumb { color: #8d929c; font-size: 30px; padding: 0 2px; }
+.ph .dv { width: 1px; height: 34px; background: rgba(255, 255, 255, 0.18); margin: 0 12px; }
+
+/* shelves and tiles */
+.head { left: 96px; font-size: 32px; font-weight: 700; line-height: 40px; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.head * { position: static; }
+.head .chev { color: #8d929c; }
+.head.foc { left: 76px; padding: 4px 20px; border-radius: 26px; background: #f7fafc; color: #141416; }
+.head.foc .chev { color: #141416; }
+.tile { width: 250px; height: 375px; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.tile.f { transform: scale(1.09); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); z-index: 2; }
+.art { inset: 0; }
+.ttl { left: 0; right: 0; bottom: 50px; padding: 0 16px; text-align: center; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); line-height: 1.04; }
+.ttl small { position: static; display: block; font-size: 0.42em; letter-spacing: 0.42em; margin-top: 12px; font-weight: 600; padding-left: 0.42em; }
+.ttl.spaced { font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; padding-left: calc(16px + 0.3em); }
+.ttl.heavy { font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; }
+.ttl.plain { font-weight: 700; }
+.cred { left: 30px; right: 30px; bottom: 16px; display: grid; gap: 5px; }
+.cred i { position: static; display: block; height: 3px; background: rgba(255, 255, 255, 0.26); border-radius: 2px; }
+.cred i:nth-child(2) { margin: 0 18px; }
+.cred i:nth-child(3) { margin: 0 58px; }
+.art.lt .cred i { background: rgba(0, 0, 0, 0.22); }
+.prog { left: 0; bottom: 0; height: 6px; background: #e5a00d; }
+/* Płyń's poster mark: a white glyph on a feathered dark glow, no plate */
+.mark { top: 6px; right: 6px; width: 60px; height: 60px; display: grid; place-items: center; color: #fff; background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.32) 38%, rgba(0, 0, 0, 0) 70%); }
+.cap { width: 380px; font-size: 24px; line-height: 32px; color: #b8bfcc; white-space: nowrap; }
+.cap b, .cap span { position: static; display: block; }
+.cap b { color: #f7fafc; font-weight: 600; }
+.gcap { width: 450px; text-align: center; font-size: 26px; line-height: 36px; color: #b8bfcc; white-space: nowrap; }
+
+/* sort & filter panel, hold menu, dialog */
+.scrim { inset: 0; background: rgba(0, 0, 0, 0.32); }
+.scrim.deep { background: rgba(0, 0, 0, 0.5); }
+.glass { background: linear-gradient(180deg, rgba(58, 58, 64, 0.985), rgba(34, 34, 38, 0.99)); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); }
+.panel { right: 128px; top: 222px; width: 540px; padding: 12px; border-radius: 24px; display: flex; flex-direction: column; gap: 2px; }
+.panel * { position: static; }
+.panel .h { font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; color: #9499a3; padding: 10px 20px 8px; }
+.panel .h:not(:first-child) { margin-top: 10px; }
+.panel .r { height: 58px; border-radius: 14px; display: flex; align-items: center; padding: 0 20px 0 12px; font-size: 29px; gap: 8px; white-space: nowrap; color: #f7fafc; }
+.panel .r .t { flex: none; width: 38px; height: 30px; display: grid; place-items: center; }
+.panel .r .v { margin-left: auto; color: #9499a3; font-size: 26px; display: flex; align-items: center; gap: 4px; }
+.panel .r.on { background: #f7fafc; color: #141416; }
+.panel .r.on .v { color: #5b6069; }
+.menu { width: 520px; padding: 12px; border-radius: 26px; display: flex; flex-direction: column; gap: 4px; }
+.menu * { position: static; }
+.menu .row { height: 64px; border-radius: 16px; display: flex; align-items: center; gap: 22px; padding: 0 26px; font-size: 30px; color: #f7fafc; white-space: nowrap; }
+.menu .row.on { background: #f7fafc; color: #141416; }
+.dlg { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 900px; padding: 46px 50px 42px; border-radius: 30px; }
+.dlg * { position: static; }
+.dlg h5 { margin: 0; font-size: 40px; line-height: 50px; font-weight: 700; }
+.dlg p { margin: 16px 0 34px; font-size: 26px; line-height: 38px; color: #b8bfcc; }
+.dlg .btns { display: flex; gap: 16px; }
+.dlg .b { height: 64px; padding: 0 38px; border-radius: 32px; font-size: 28px; font-weight: 600; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; }
+.dlg .b.on { background: #f7fafc; color: #141416; }
+
+/* search */
+.q { left: 96px; top: 136px; font-size: 72px; font-weight: 700; line-height: 88px; letter-spacing: -0.01em; display: flex; align-items: center; white-space: nowrap; }
+.q > i { position: static; display: inline-block; width: 5px; height: 54px; background: #f7fafc; margin-left: 6px; border-radius: 1px; }
+.scope { left: 96px; top: 232px; font-size: 24px; line-height: 32px; color: #b8bfcc; white-space: nowrap; }
+.kb { left: 0; right: 0; top: 756px; bottom: 0; background: linear-gradient(#1d1e21, #151619); box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 26px; }
+.kb * { position: static; }
+.kr { display: flex; gap: 10px; }
+.k { width: 118px; height: 58px; border-radius: 10px; background: #2c2e32; color: #dbe0eb; font-size: 27px; display: grid; place-items: center; }
+.k.on { background: #f7fafc; color: #141416; }
+.fade { left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(var(--ground) 0, var(--ground) 140px, rgba(42, 42, 44, 0) 292px); }
+
+/* catalog page */
+.cat-art { inset: 0; }
+.cat-shade { inset: 0; background: linear-gradient(90deg, rgba(12, 8, 6, 0.9) 0, rgba(12, 8, 6, 0.66) 34%, rgba(12, 8, 6, 0) 64%), linear-gradient(0deg, rgba(12, 8, 6, 0.72), rgba(12, 8, 6, 0) 42%); }
+.ctitle { left: 96px; top: 400px; font-size: 72px; font-weight: 700; line-height: 88px; }
+.cmeta { left: 96px; top: 506px; font-size: 28px; line-height: 40px; color: #dbe0eb; display: flex; gap: 16px; align-items: center; white-space: nowrap; }
+.cmeta * { position: static; }
+.cmeta .dot { color: #8d929c; }
+.cmeta .badge { border: 2px solid rgba(247, 250, 252, 0.6); border-radius: 6px; padding: 0 8px; font-size: 25px; line-height: 32px; }
+.csum { left: 96px; top: 572px; width: 960px; font-size: 26px; line-height: 38px; color: #dbe0eb; }
+.cstatus { left: 96px; top: 712px; font-size: 26px; line-height: 36px; color: #b8bfcc; display: flex; gap: 14px; align-items: center; }
+.cstatus * { position: static; }
+.pill { left: 88px; top: 788px; height: 66px; padding: 0 38px 0 30px; border-radius: 33px; font-size: 30px; font-weight: 600; display: flex; gap: 16px; align-items: center; }
+.pill * { position: static; }
+.pill.solid { background: #f7fafc; color: #141416; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+.pill.outline { border: 3px solid #f7fafc; color: #f7fafc; background: rgba(0, 0, 0, 0.2); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var ICON = {
+    person: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z" fill="currentColor"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    bookmarkFill: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L20.5 20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z" fill="currentColor"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    slash: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></svg>',
+    hide: '<svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 19.5l15-15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    stack: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7.5v6M9 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    down: '<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    right: '<svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sort: '<svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+  };
+  function ic(n, s) { return '<span class="ic" style="width:' + s + 'px;height:' + s + 'px">' + ICON[n] + '</span>'; }
+  function artBg(c) {
+    return 'radial-gradient(120% 70% at 70% 16%, ' + c[2] + 'cc 0%, transparent 56%),' +
+      'radial-gradient(150% 62% at 18% 112%, ' + c[1] + ' 32%, transparent 72%),' +
+      'linear-gradient(165deg, ' + c[0] + ' 0%, ' + c[1] + ' 100%)';
+  }
+  function fit(art, st, width, max) {
+    var longest = art.replace(/<small>.*<\/small>/, '').replace(/&amp;/g, '&').split('<br>').reduce(function (m, s) { return Math.max(m, s.length); }, 0);
+    var perChar = st === 'spaced' ? 0.98 : st === 'heavy' ? 0.74 : 0.6;
+    return Math.min(max, Math.floor(width / (Math.max(longest, 1) * perChar)));
+  }
+  function X(o, e) { var r = {}, k; for (k in o) r[k] = o[k]; for (k in e || {}) r[k] = e[k]; return r; }
+  function M(t, y, art, st, c, e) { return X({ t: t, y: y, k: 'Movie', art: art, st: st, c: c }, e); }
+  function S(t, y, art, st, c, e) { return X({ t: t, y: y, k: 'TV show', art: art, st: st, c: c }, e); }
+
+  var T = {
+    homealone: M('Home Alone', 1990, 'Home<br>Alone', 'heavy', ['#b3262d', '#3a0a0d', '#ffd9a0'], { meta: '1990 · 1h 43m', mark: 'check', own: 1 }),
+    klaus: M('Klaus', 2019, 'Klaus', 'spaced', ['#2c5a8a', '#0b1a2e', '#f6e6b0']),
+    holdovers: M('The Holdovers', 2023, 'The<br>Holdovers', 'plain', ['#7a5a3a', '#22170e', '#e8d2b0']),
+    elf: M('Elf', 2003, 'Elf', 'heavy', ['#2f7a3a', '#0c2410', '#ffe2e2']),
+    wonderful: M("It's a Wonderful Life", 1946, "It's a<br>Wonderful<br>Life", 'plain', ['#6f6a60', '#1e1c18', '#f0e6cc']),
+    muppet: M('The Muppet Christmas Carol', 1992, 'Muppet<br>Christmas<br>Carol', 'plain', ['#9a2a3a', '#2a0a10', '#ffe0b0']),
+    arthur: M('Arthur Christmas', 2011, 'Arthur<br>Christmas', 'heavy', ['#c8402a', '#2a0e0a', '#ffeac0']),
+
+    doomsday: M('Avengers: Doomsday', 2026, 'Avengers<small>Doomsday</small>', 'heavy', ['#2a3a2a', '#060806', '#7ad06a']),
+    dune3: M('Dune: Part Three', 2026, 'Dune<small>Part Three</small>', 'spaced', ['#d8a860', '#4a2a10', '#fff0c8']),
+    raygunn: M('Ray Gunn', 2026, 'Ray Gunn', 'heavy', ['#3a5a8a', '#10182a', '#f0d0e0']),
+    rocky: M('I Play Rocky', 2026, 'I Play<br>Rocky', 'heavy', ['#d8d8d0', '#6a6a60', '#ffffff'], { ink: '#1a1a1a', lt: 1 }),
+    tiger: M('Paper Tiger', 2026, 'Paper<br>Tiger', 'plain', ['#5a4030', '#14100a', '#e8c890']),
+    spidernew: M('Spider-Man: Brand New Day', 2026, 'Spider-Man<small>Brand New Day</small>', 'heavy', ['#b8202a', '#2a0608', '#ffb0a0']),
+    odyssey: M('The Odyssey', 2026, 'The<br>Odyssey', 'spaced', ['#c8602a', '#2a0e06', '#ffd090']),
+
+    pit: S('The Pit', 2025, 'The Pit', 'heavy', ['#8a7a50', '#1a160c', '#ffe060']),
+    hotd: S('House of the Dragon', 2022, 'House of<br>the Dragon', 'plain', ['#3a4a2a', '#0e1208', '#e0a040']),
+    prophecy: S('Dune: Prophecy', 2024, 'Dune<small>Prophecy</small>', 'spaced', ['#1b1b21', '#5e4c30', '#c9a45c']),
+    nwh: M('Spider-Man: No Way Home', 2021, 'Spider-Man<small>No Way Home</small>', 'heavy', ['#2a3a8a', '#0a0e2a', '#ff8a40']),
+    br2049: M('Blade Runner 2049', 2017, 'Blade Runner<br>2049', 'heavy', ['#e07a2a', '#2a0e18', '#ffc070'], { meta: '2017 · 2h 44m', mark: 'check', own: 1 }),
+    sev: S('Severance', 2022, 'Severance', 'spaced', ['#eef2f6', '#8ea3b5', '#ffffff'], { ink: '#1b2633', lt: 1, meta: '2022 · 2 seasons', prog: 0.4, own: 1 }),
+    shogun: S('Shōgun', 2024, 'Shōgun', 'spaced', ['#6a1316', '#1a0607', '#d8a24a']),
+    bear: S('The Bear', 2022, 'The Bear', 'heavy', ['#2e333b', '#0f1115', '#3c7dd9']),
+    horses: S('Slow Horses', 2022, 'Slow<br>Horses', 'heavy', ['#3a4a2e', '#11170d', '#d9c36a']),
+    fallout: S('Fallout', 2024, 'Fallout', 'heavy', ['#d8b040', '#3a2a08', '#fff0a0']),
+    andor: S('Andor', 2022, 'Andor', 'spaced', ['#4a4a52', '#0e0e12', '#e0e0e8']),
+    lotus: S('The White Lotus', 2021, 'The White<br>Lotus', 'plain', ['#2a8a7a', '#08241e', '#e0fff4']),
+
+    dune21: M('Dune', 2021, 'Dune', 'spaced', ['#d39a55', '#5b3418', '#f6d79e'], { meta: '2021 · 2h 35m', mark: 'check', own: 1 }),
+    dune84: M('Dune', 1984, 'Dune', 'heavy', ['#22344f', '#0c1220', '#e07a2e'], { meta: '1984 · 2h 17m', prog: 0.42, own: 1 }),
+    part2: M('Dune: Part Two', 2024, 'Dune<small>Part Two</small>', 'spaced', ['#e3a24a', '#4a170b', '#ffe1a0']),
+    jodo: M("Jodorowsky's Dune", 2013, "Jodorowsky's<br>Dune", 'plain', ['#8a2f8f', '#e4643a', '#ffd84a']),
+    frank: S("Frank Herbert's Dune", 2000, "Frank Herbert's<br>Dune", 'heavy', ['#3f5f80', '#c39a5e', '#f1d9a8']),
+    children: S('Children of Dune', 2003, 'Children<br>of Dune', 'plain', ['#24443a', '#b08546', '#e9cf93']),
+    sonic4: M('Sonic the Hedgehog 4', 2027, 'Sonic<small>The Hedgehog 4</small>', 'heavy', ['#1a3ac8', '#060c30', '#40d0ff'], { mark: 'clock' }),
+    artificial: M('Artificial', 2026, 'Artificial', 'spaced', ['#6a7a8a', '#141a22', '#f0e0c8'], { mark: 'clock' }),
+    batman2: M('The Batman Part II', 2027, 'The Batman<small>Part II</small>', 'heavy', ['#3a0a0a', '#080202', '#c82a2a'], { mark: 'clock' }),
+    shrek5: M('Shrek 5', 2027, 'Shrek 5', 'heavy', ['#6a9a2a', '#1a2a08', '#e8f0a0'], { mark: 'clock' }),
+    beyond: M('Spider-Man: Beyond the Spider-Verse', 2027, 'Beyond the<br>Spider-Verse', 'plain', ['#c82a8a', '#1a0630', '#40e0ff'], { mark: 'clock' }),
+    secretwars: M('Avengers: Secret Wars', 2027, 'Avengers<small>Secret Wars</small>', 'heavy', ['#4a2a8a', '#0a0618', '#e0c0ff'], { mark: 'clock' }),
+    holddark: M('Hold the Dark', 2018, 'Hold<br>the Dark', 'heavy', ['#5a6a72', '#141a1e', '#dfe8ea']),
+    holdman: M('Holding the Man', 2015, 'Holding<br>the Man', 'plain', ['#c77d4a', '#3a1c10', '#ffe0c0'])
+  };
+
+  function chrome(cur) {
+    function pill(n, key) { return '<span class="tabi' + (cur === key ? ' cur' : '') + '">' + ic(n, 32) + '</span>'; }
+    return '<div class="chip">' + ic('person', 32) + '</div><div class="strip"><span class="tab">Home</span><span class="tab">Movies</span><span class="tab">TV Shows</span>' +
+      pill('bookmark', 'watchlist') + pill('compass', 'discover') + pill('search', 'search') + '</div>';
+  }
+  function tucked(label) { return '<div class="topfade"></div><div class="capsule">' + label + '</div>'; }
+  /* left: array of {label, kind: title|sel|link|crumb}; right: {readout, value, foc} */
+  function pageHeader(left, right) {
+    right = right || {};
+    var l = left.map(function (it) {
+      if (it.kind === 'crumb') return '<span class="crumb">›</span>';
+      return '<span class="it ' + (it.kind || '') + (it.foc ? ' foc' : '') + '">' + it.label + '</span>';
+    }).join('');
+    var r = (right.readout ? '<span class="it quiet">' + right.readout + '</span>' : '') +
+      (right.value ? '<span class="dv"></span><span class="it' + (right.foc ? ' foc' : '') + '">' + ic('sort', 28) + right.value + ic('down', 24) + '</span>' : '');
+    return '<div class="ph"><div class="grp">' + l + '</div><span class="gap"></span><div class="grp">' + r + '</div></div>';
+  }
+  function poster(t, x, y, f) {
+    var style = 'font-size:' + fit(t.art, t.st, 208, t.st === 'plain' ? 34 : 40) + 'px' + (t.ink ? ';color:' + t.ink + ';text-shadow:none' : '');
+    return '<div class="tile' + (f ? ' f' : '') + '" style="left:' + x + 'px;top:' + y + 'px">' +
+      '<div class="art' + (t.lt ? ' lt' : '') + '" style="background:' + artBg(t.c) + '"><div class="ttl ' + t.st + '" style="' + style + '">' + t.art + '</div><div class="cred"><i></i><i></i><i></i></div></div>' +
+      (t.prog ? '<div class="prog" style="width:' + (t.prog * 100) + '%"></div>' : '') +
+      (t.mark ? '<div class="mark">' + ic(t.mark, 28) + '</div>' : '') + '</div>';
+  }
+  function capOf(t) { return t.own ? t.meta : t.y + ' · Not on your servers'; }
+  function heading(y, text, o) {
+    o = o || {};
+    return '<div class="head' + (o.foc ? ' foc' : '') + '" style="top:' + (o.foc ? y - 4 : y) + 'px">' + text + (o.count ? '<span style="font-weight:400;color:' + (o.foc ? '#5b6069' : '#b8bfcc') + '">· ' + o.count + '</span>' : '') + (o.chev ? '<span class="chev">' + ic('right', 30) + '</span>' : '') + '</div>';
+  }
+  function shelf(o) {
+    var h = heading(o.y, o.head, { chev: o.chev !== false, foc: o.headFoc, count: o.count });
+    o.tiles.forEach(function (t, i) {
+      var x = 96 + 280 * i, f = i === o.focus;
+      h += poster(t, x, o.y + 60, f);
+      if (f && o.cap !== false) h += '<div class="cap" style="left:' + x + 'px;top:' + (o.y + 60 + 375 + 34) + 'px"><b>' + t.t + '</b><span>' + capOf(t) + '</span></div>';
+    });
+    return h;
+  }
+  function grid(tiles, top, focus) {
+    var h = '', y = top, fr = focus >= 0 ? Math.floor(focus / 6) : -1;
+    for (var r = 0; r * 6 < tiles.length; r++) {
+      for (var c = 0; c < 6 && r * 6 + c < tiles.length; c++) {
+        var i = r * 6 + c, x = 96 + 285 * c;
+        h += poster(tiles[i], x, y, i === focus);
+        if (i === focus) h += '<div class="gcap" style="left:' + (x - 100) + 'px;top:' + (y + 375 + 26) + 'px">' + capOf(tiles[i]) + '</div>';
+      }
+      y += 375 + 40 + (r === fr ? 80 : 0);
+    }
+    return h;
+  }
+  function panel(sections) {
+    return '<div class="panel glass">' + sections.map(function (s) {
+      return '<div class="h">' + s.h + '</div>' + s.rows.map(function (r) {
+        return '<div class="r' + (r.on ? ' on' : '') + '"><span class="t">' + (r.tick ? ic('check', 26) : '') + '</span><span>' + r.label + '</span>' +
+          (r.v ? '<span class="v">' + r.v + (r.more ? ic('right', 24) : '') + '</span>' : '') + '</div>';
+      }).join('');
+    }).join('') + '</div>';
+  }
+  function menu(x, y, rows) {
+    return '<div class="scrim"></div><div class="menu glass" style="left:' + x + 'px;top:' + y + 'px">' + rows.map(function (r) {
+      return '<div class="row' + (r.on ? ' on' : '') + '">' + ic(r.ic, 28) + '<span>' + r.label + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function keyboard() {
+    var rows = [['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'], ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', "'"], ['⇧', 'z', 'x', 'c', 'v', 'b', 'n', 'm', '⌫', 'Done']];
+    return '<div class="kb">' + rows.map(function (r) {
+      return '<div class="kr">' + r.map(function (k) { return '<span class="k' + (k === 'e' ? ' on' : '') + '"' + (k === 'Done' ? ' style="font-size:24px"' : '') + '>' + k + '</span>'; }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
+  function page(inner, y) { return '<div style="inset:0;transform:translateY(' + (-y) + 'px)">' + inner + '</div>'; }
+
+  /* ---------- Discover ---------- */
+  var holiday = [T.homealone, T.klaus, T.holdovers, T.elf, T.wonderful, T.muppet, T.arthur];
+  var watchlisted = [T.doomsday, T.dune3, T.raygunn, T.rocky, T.tiger, T.spidernew, T.odyssey];
+  var onServices = [T.pit, T.hotd, T.prophecy, T.nwh, T.br2049, T.sev, T.shogun];
+  var servicesGrid = [T.pit, T.hotd, T.prophecy, T.nwh, T.br2049, T.sev, T.shogun, T.bear, T.horses, T.fallout, T.andor, T.lotus];
+  var missingGrid = servicesGrid.filter(function (t) { return !t.own; });
+  var Y = { holiday: 260, watched: 830, services: 1400, coming: 1970 };
+  var coming = [T.artificial, T.sonic4, T.shrek5, T.beyond, T.batman2, T.secretwars, T.sonic4];
+  function rows(f) {
+    f = f || {};
+    return shelf({ y: Y.holiday, head: 'Holiday Movies', tiles: holiday, focus: f.holiday }) +
+      shelf({ y: Y.watched, head: 'Most Watchlisted This Week', tiles: watchlisted, focus: f.watched }) +
+      shelf({ y: Y.services, head: 'Recommended on Your Services', tiles: onServices, focus: f.services, headFoc: f.servicesHead }) +
+      shelf({ y: Y.coming, head: 'Coming Soon', tiles: coming });
+  }
+  var discoverHeader = pageHeader([{ label: 'Discover', kind: 'title' }], { value: 'Movies & shows' });
+  var listHeader = function (o) {
+    o = o || {};
+    return pageHeader([{ label: 'Discover', kind: 'link' }, { kind: 'crumb' }, { label: 'Recommended on Your Services', kind: 'sel' }],
+      { readout: o.readout, value: 'Popular', foc: o.sortFoc });
+  };
+  function listPage(o) {
+    o = o || {};
+    var tiles = o.missing ? missingGrid : servicesGrid;
+    return grid(tiles, 260, o.focus == null ? -1 : o.focus) + (o.panel ? '<div class="scrim"></div>' : '') + listHeader(o) + chrome('discover') + (o.panel || '') + (o.extra || '');
+  }
+  var sortFilter = function (focusRow, missingOn) {
+    return panel([
+      { h: 'Sort by', rows: [{ label: 'Popular', tick: 1 }, { label: 'Newest' }, { label: 'Top rated' }, { label: 'Title', v: 'A–Z' }] },
+      { h: 'Filter', rows: [
+        { label: 'Type', v: 'Movies & shows', more: 1, on: focusRow === 'type' },
+        { label: 'Services', v: 'My Services', more: 1, on: focusRow === 'services' },
+        { label: 'Genre', v: 'Any', more: 1, on: focusRow === 'genre' },
+        { label: 'Only missing', v: missingOn ? 'On' : 'Off', on: focusRow === 'missing' }
+      ] }
+    ]);
+  };
+
+  /* ---------- Search ---------- */
+  var onPlex = [T.part2, T.prophecy, T.jodo, T.frank, T.children];
+  function shelfQuiet(o) { o.chev = false; return shelf(o); }
+  function search(o) {
+    o = o || {};
+    var inner = '<div class="q">dune' + (o.typing ? '<i></i>' : '') + '</div><div class="scope">Searching Demo Library and Plex</div>' +
+      shelfQuiet({ y: 300, head: 'Movies', count: '2 results', tiles: [T.dune21, T.dune84], cap: false }) +
+      shelfQuiet({ y: 770, head: 'On Plex', count: '5 titles', tiles: onPlex, focus: o.typing ? -1 : 0 });
+    var sy = o.typing ? 0 : 470;
+    return page(inner, sy) + (sy ? '<div class="fade"></div>' : '') + chrome('search') + (o.typing ? keyboard() : '') + (o.menu || '');
+  }
+  function searchMissing() {
+    return '<div class="q">hold<i></i></div><div class="scope">Nothing on Demo Library, showing Plex</div>' +
+      shelfQuiet({ y: 300, head: 'On Plex', count: '3 titles', tiles: [T.holdovers, T.holddark, T.holdman] }) + chrome('search') + keyboard();
+  }
+  function catalog(added) {
+    var art = 'radial-gradient(circle at 74% 30%, #fff0c8 0, #f6c069 5%, rgba(246,192,105,0) 17%),' +
+      'radial-gradient(ellipse 72% 30% at 82% 100%, #3b1a0c 0 60%, rgba(59,26,12,0) 61%),' +
+      'radial-gradient(ellipse 95% 36% at 22% 110%, #2a1208 0 60%, rgba(42,18,8,0) 61%),' +
+      'linear-gradient(180deg, #d27a34 0%, #9a4218 42%, #55200c 74%, #231008 100%)';
+    return '<div class="cat-art" style="background:' + art + '"></div><div class="cat-shade"></div><div class="ctitle">Dune: Part Two</div>' +
+      '<div class="cmeta"><span>Movie</span><span class="dot">·</span><span>2024</span><span class="dot">·</span><span>2h 46m</span><span class="dot">·</span><span>Science Fiction, Adventure</span><span class="badge">PG-13</span></div>' +
+      '<div class="csum">Paul Atreides joins Chani and the Fremen in the deep desert and turns on the houses that destroyed his family, while a vision of what comes next pushes him toward a choice only he can make.</div>' +
+      '<div class="cstatus">' + ic('slash', 30) + '<span>Not on your servers</span></div>' +
+      '<div class="pill ' + (added ? 'outline' : 'solid') + '">' + ic(added ? 'bookmarkFill' : 'bookmark', 30) + '<span>' + (added ? 'On Watchlist' : 'Add to Watchlist') + '</span></div>';
+  }
+
+  var SCREENS = [
+    { id: 'browse-1', html: function () { return rows({ holiday: 0 }) + discoverHeader + chrome('discover'); } },
+    { id: 'browse-2', html: function () { return page(rows({ watched: 0 }), 570) + tucked('Discover'); } },
+    { id: 'browse-3', html: function () { return page(rows({ servicesHead: true }), 1140) + tucked('Discover'); } },
+    { id: 'browse-4', html: function () { return listPage({ focus: 0 }); } },
+    { id: 'browse-5', html: function () { return listPage({ panel: sortFilter('missing', false), sortFoc: true }); } },
+    { id: 'browse-6', html: function () { return listPage({ missing: true, readout: 'Only missing', focus: 0 }); } },
+    { id: 'browse-7', html: function () { return listPage({ missing: true, readout: 'Only missing', focus: 0, extra: menu(372, 300, [{ ic: 'bookmark', label: 'Add to Watchlist', on: 1 }, { ic: 'stack', label: 'Add all 10 to Watchlist' }, { ic: 'hide', label: 'Not interested' }, { ic: 'info', label: 'Go to details' }]) }); } },
+    { id: 'browse-8', html: function () { return listPage({ missing: true, readout: 'Only missing', focus: 0, extra: '<div class="scrim deep"></div><div class="dlg glass"><h5>Add 10 titles to your Watchlist?</h5><p>Everything in Recommended on Your Services that isn\'t on your servers. Titles already on your Watchlist are skipped. Anything that follows your Plex Watchlist will see them too.</p><div class="btns"><span class="b on">Add 10</span><span class="b">Cancel</span></div></div>' }); } },
+    { id: 'search-1', html: function () { return search({ typing: true }); } },
+    { id: 'search-2', html: searchMissing },
+    { id: 'search-3', html: function () { return search({}); } },
+    { id: 'search-4', html: function () { return search({ menu: menu(372, 420, [{ ic: 'bookmark', label: 'Add to Watchlist', on: 1 }, { ic: 'hide', label: 'Not interested' }, { ic: 'info', label: 'Go to details' }]) }); } },
+    { id: 'search-5', html: function () { return catalog(false); } },
+    { id: 'search-6', html: function () { return catalog(true); } },
+    { id: 'place-1', html: function () { return rows({}) + pageHeader([{ label: 'Watchlist', kind: 'link' }, { label: 'Discover', kind: 'sel' }], { value: 'Movies & shows' }) + chrome('watchlist'); } }
+  ];
+
+  var root = document.getElementById('root');
+  var m = /^#shot-([a-z0-9-]+)$/.exec(location.hash);
+  var pick = m ? SCREENS.filter(function (s) { return s.id === m[1]; }) : SCREENS;
+  if (m) { root.innerHTML = '<div class="frame"><div class="scr">' + pick[0].html() + '</div></div>'; }
+  else {
+    root.className = 'list';
+    root.innerHTML = pick.map(function (s) { return '<section><h2>' + s.id + '</h2><div class="frame"><div class="scr">' + s.html() + '</div></div></section>'; }).join('');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Płyń Discover v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* One vertical list of screens, so a review tool can annotate everything from one link. */
+:root { color-scheme: dark; --page: #121316; --raise: #1a1b1f; --ink: #f7fafc; --ink-2: #b8bfcc; --ink-3: #8d929c; --rule: rgba(247, 250, 252, 0.09); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 "Inter", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1960px; margin: 0 auto; padding: 56px max(20px, env(safe-area-inset-right, 0px)) 96px max(20px, env(safe-area-inset-left, 0px)); }
+.intro { max-width: 880px; }
+.eyebrow { font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font: 700 clamp(36px, 5vw, 56px)/1.05 "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.02em; margin: 14px 0 12px; }
+h2 { font: 700 30px/1.2 "Bricolage Grotesque", "Inter", sans-serif; margin: 72px 0 0; padding-top: 28px; border-top: 1px solid var(--rule); }
+h3 { font: 600 17px/1.4 "Inter", sans-serif; margin: 28px 0 8px; }
+p { color: var(--ink-2); margin: 0 0 12px; max-width: 72ch; }
+ul { color: var(--ink-2); margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 80ch; }
+a { color: var(--ink); text-underline-offset: 3px; }
+code { font: 500 0.85em "JetBrains Mono", ui-monospace, monospace; background: rgba(247, 250, 252, 0.06); padding: 1px 5px; border-radius: 4px; }
+figure { margin: 40px 0 0; }
+figcaption { display: flex; gap: 14px; align-items: baseline; margin-bottom: 12px; }
+figcaption b { font: 500 13px "JetBrains Mono", ui-monospace, monospace; color: var(--ink-3); flex: none; }
+figcaption span { color: var(--ink); }
+figure img { display: block; width: 100%; max-width: 1920px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; box-shadow: 0 0 0 1px rgba(247, 250, 252, 0.06); background: #2a2a2c; }
+.foot { margin-top: 64px; font: 500 12px/1.7 "JetBrains Mono", ui-monospace, monospace; color: var(--ink-3); max-width: 100ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <div class="eyebrow">Płyń · <a href="https://github.com/plyn-tv/plyn/discussions/1659">discussion #1659</a> · v2 · 2026-12-23</div>
+    <h1>Discover v2</h1>
+    <p>Reworked after the review on #1659. Every screen is 1920 × 1080, top to bottom, so it can be annotated from this one link. The first version is still at <a href="../">../</a>.</p>
+
+    <h3>What changed</h3>
+    <ul>
+      <li>The header is the Library's row: a title or breadcrumb on the left, the Sort &amp; Filter control on the right. The filters live inside that control.</li>
+      <li>Only missing is a filter row that reads On or Off. When it's on, the header shows it next to the control.</li>
+      <li>Sections are Plex's own Discover lists: Holiday Movies, Most Watchlisted This Week, Recommended on Your Services, Coming Soon. No Top 10 and no rank digits, because Plex's lists aren't ranked.</li>
+      <li>A section opens from its title, like collections: Up from a row focuses the title, OK opens the list. No See all tiles and no header buttons.</li>
+      <li>Services come from the plex.tv account's My Services, so there's no picker card.</li>
+      <li>Adding every missing title moved into the Hold OK menu of a filtered list, behind a confirm.</li>
+      <li>Focus is the pop only, with no white stroke. Posters use Płyń's tick, with no Watchlist mark. No wide cards. The scroll capsule is pinned left.</li>
+      <li>Anime and Awards are out. Plex's Discover doesn't offer them; Anime is only a category of Plex's free on-demand titles.</li>
+    </ul>
+
+    <h3>Where the sections come from</h3>
+    <p>Checked on watch.plex.tv on 2026-12-23. Discover has Trending; lists such as Most Watchlisted This Week, Coming Soon, Upcoming Blockbusters and Released This Week in History; dated lists (Christmas, Halloween, Valentine's Day, Thanksgiving and more) that Plex rotates itself; and per-service pages driven by the account's My Services. The website builds these from <code>luma.plex.tv</code> page fragments, so the JSON endpoint a native client should call still needs a probe. Płyń's Discover client today only reads people and the Watchlist.</p>
+
+    <h3>Open questions</h3>
+    <ul>
+      <li>A compass pill in the strip (screens 1 to 8), or a Discover view on the Watchlist tab (screen 15)?</li>
+      <li>Is Add all on a filtered list fine in the Hold OK menu, or should adding stay one title at a time?</li>
+    </ul>
+  </div>
+
+  <h2>Discover</h2>
+  <figure><figcaption><b>01</b><span>Discover opens on Plex's own lists. In December, Holiday Movies comes first. Home Alone is on a server, so it wears the tick.</span></figcaption><img src="shots/browse-1.jpg" alt="Discover home with Holiday Movies and Most Watchlisted This Week rows" width="1920" height="1080"></figure>
+  <figure><figcaption><b>02</b><span>Scrolling down tucks the top bar into the capsule on the left, as on the Library.</span></figcaption><img src="shots/browse-2.jpg" alt="Most Watchlisted This Week row focused, capsule top left" width="1920" height="1080"></figure>
+  <figure><figcaption><b>03</b><span>Up from a row focuses its title. OK opens the list.</span></figcaption><img src="shots/browse-3.jpg" alt="Recommended on Your Services title focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>04</b><span>The list opens as the Library's grid, with a breadcrumb back to Discover.</span></figcaption><img src="shots/browse-4.jpg" alt="Recommended on Your Services as a poster grid" width="1920" height="1080"></figure>
+  <figure><figcaption><b>05</b><span>Sort &amp; Filter holds the filters: type, services (the account's My Services), genre, and Only missing.</span></figcaption><img src="shots/browse-5.jpg" alt="Sort and Filter panel open with Only missing Off focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>06</b><span>Only missing is on: titles on your servers drop out, and the header says so.</span></figcaption><img src="shots/browse-6.jpg" alt="Grid filtered to titles not on your servers" width="1920" height="1080"></figure>
+  <figure><figcaption><b>07</b><span>Hold OK on a filtered list adds this title, or every title in the list.</span></figcaption><img src="shots/browse-7.jpg" alt="Hold menu with Add to Watchlist and Add all 10 to Watchlist" width="1920" height="1080"></figure>
+  <figure><figcaption><b>08</b><span>Adding all of them asks first.</span></figcaption><img src="shots/browse-8.jpg" alt="Confirm dialog for adding 10 titles" width="1920" height="1080"></figure>
+
+  <h2>Search</h2>
+  <figure><figcaption><b>09</b><span>Server results are unchanged. On Plex follows them, below the keyboard while typing.</span></figcaption><img src="shots/search-1.jpg" alt="Search for dune with server results and the keyboard up" width="1920" height="1080"></figure>
+  <figure><figcaption><b>10</b><span>When no server has a match, On Plex is the first shelf and shows above the keyboard.</span></figcaption><img src="shots/search-2.jpg" alt="Search for hold with only On Plex results" width="1920" height="1080"></figure>
+  <figure><figcaption><b>11</b><span>Keyboard down: the On Plex shelf.</span></figcaption><img src="shots/search-3.jpg" alt="On Plex shelf focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>12</b><span>Hold OK on a catalog title.</span></figcaption><img src="shots/search-4.jpg" alt="Hold menu on a search result" width="1920" height="1080"></figure>
+  <figure><figcaption><b>13</b><span>OK opens the catalog page that ships today.</span></figcaption><img src="shots/search-5.jpg" alt="Catalog page with Add to Watchlist" width="1920" height="1080"></figure>
+  <figure><figcaption><b>14</b><span>After adding, the pill reads On Watchlist in the outline face, as the Detail and Home controls do.</span></figcaption><img src="shots/search-6.jpg" alt="Catalog page with On Watchlist" width="1920" height="1080"></figure>
+
+  <h2>Where it lives</h2>
+  <figure><figcaption><b>15</b><span>The alternative to a compass pill: Discover as a second view on the Watchlist tab.</span></figcaption><img src="shots/place-1.jpg" alt="Watchlist tab with Watchlist and Discover views" width="1920" height="1080"></figure>
+
+  <p class="foot">Drawn in HTML from docs/DESIGN.md, docs/search.md, docs/watchlist.md and ui/page_header.rs at 9853af5. Poster art is drawn, not fetched. Row contents are taken from Plex's lists as shown on watch.plex.tv; which titles sit on a server is made up. Live source: screens.html.</p>
+</div>
+</body>
+</html>
