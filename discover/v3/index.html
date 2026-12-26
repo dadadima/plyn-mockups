@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Płyń Discover v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* One vertical list of screens, so a review tool can annotate everything from one link. */
+:root { color-scheme: dark; --page: #121316; --ink: #f7fafc; --ink-2: #b8bfcc; --ink-3: #8d929c; --rule: rgba(247, 250, 252, 0.09); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 "Inter", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1960px; margin: 0 auto; padding: 56px max(20px, env(safe-area-inset-right, 0px)) 96px max(20px, env(safe-area-inset-left, 0px)); }
+.intro { max-width: 900px; }
+.eyebrow { font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font: 700 clamp(36px, 5vw, 56px)/1.05 "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.02em; margin: 14px 0 12px; }
+h2 { font: 700 30px/1.2 "Bricolage Grotesque", "Inter", sans-serif; margin: 72px 0 0; padding-top: 28px; border-top: 1px solid var(--rule); }
+h3 { font: 600 17px/1.4 "Inter", sans-serif; margin: 28px 0 8px; }
+p { color: var(--ink-2); margin: 0 0 12px; max-width: 76ch; }
+ul { color: var(--ink-2); margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 84ch; }
+a { color: var(--ink); text-underline-offset: 3px; }
+code { font: 500 0.85em "JetBrains Mono", ui-monospace, monospace; background: rgba(247, 250, 252, 0.06); padding: 1px 5px; border-radius: 4px; }
+figure { margin: 40px 0 0; }
+figcaption { display: flex; gap: 14px; align-items: baseline; margin-bottom: 12px; }
+figcaption b { font: 500 13px "JetBrains Mono", ui-monospace, monospace; color: var(--ink-3); flex: none; }
+figcaption span { color: var(--ink); }
+figure img { display: block; width: 100%; max-width: 1920px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; box-shadow: 0 0 0 1px rgba(247, 250, 252, 0.06); background: #2c2c2e; }
+.foot { margin-top: 64px; font: 500 12px/1.7 "JetBrains Mono", ui-monospace, monospace; color: var(--ink-3); max-width: 110ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <div class="eyebrow">Płyń · <a href="https://github.com/plyn-tv/plyn/discussions/1659">discussion #1659</a> · v3 · 2026-12-26</div>
+    <h1>Discover v3</h1>
+    <p>The v1 scope locked on #1659, screen by screen. Colours and type sizes come from <code>plyn-tokens.css</code>, generated from <code>theme.rs</code> and <code>gfx/tokens.rs</code> by <code>tools/design-tokens-css.py</code> (<a href="https://github.com/plyn-tv/plyn/pull/1880">#1880</a>). Geometry follows the screens' Rust sources. Shelves, titles, details, credits, extras and people are real <code>discover.provider.plex.tv</code> responses from 2026-12-26. Earlier versions: <a href="../v2/">v2</a>, <a href="../">v1</a>.</p>
+
+    <h3>Calls to confirm</h3>
+    <ul>
+      <li>Trailer cards carry the show's name on the art and one detail line under focus: "Season 1 · Dec 15".</li>
+      <li>On the Detail screen for a title no server holds, the status sits in the facts line: "2024 · 2h 47m · Not on your servers", or the clock and "Coming 13 January".</li>
+      <li>A person with no local titles leads with Known For, so the page is never empty; the "Nothing from this person is in your libraries" band goes away there.</li>
+      <li>In Filmography every row gets the chevron. A credit on a server keeps its server name in the sub-line, and that is the only visual difference.</li>
+      <li>The ratings row uses neutral marks until we know which providers Discover returns ratings for.</li>
+    </ul>
+  </div>
+
+  <h2>1 · Top nav strip</h2>
+  <figure><figcaption><b>01</b><span>The compass pill in the strip, focused; Discover is the current page.</span></figcaption><img src="shots/nav-1.jpg" alt="Top strip with the compass pill focused" width="1920" height="1080"></figure>
+
+  <h2>2 · Discover home</h2>
+  <figure><figcaption><b>02</b><span>Plex's own shelves in server order. New Trailers comes first, as 420×236 cards the size of Extras; the focused card shows one detail line.</span></figcaption><img src="shots/home-1.jpg" alt="Discover home with New Trailers and Most Wolf-Listed" width="1920" height="1080"></figure>
+  <figure><figcaption><b>03</b><span>Scrolling tucks the bar into the capsule on the left. Home Alone is on a server, so it wears the tick; Die Hard shows its progress.</span></figcaption><img src="shots/home-2.jpg" alt="Trending on Your Services focused, capsule top left" width="1920" height="1080"></figure>
+  <figure><figcaption><b>04</b><span>Shelves page sideways along hub.key, as Home does. Near the end of what's loaded, placeholder cells show more is coming; no See all.</span></figcaption><img src="shots/home-3.jpg" alt="A shelf paged to the right with placeholder cells" width="1920" height="1080"></figure>
+  <figure><figcaption><b>05</b><span>Trending Trailers, the second trailer shelf.</span></figcaption><img src="shots/home-4.jpg" alt="Trending Trailers focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>06</b><span>Hold OK: Add to Watchlist, Go to details.</span></figcaption><img src="shots/home-5.jpg" alt="Hold menu on a poster" width="1920" height="1080"></figure>
+  <figure><figcaption><b>07</b><span>On a title already on the Watchlist, the first row reads Remove from Watchlist.</span></figcaption><img src="shots/home-6.jpg" alt="Hold menu with Remove from Watchlist" width="1920" height="1080"></figure>
+  <figure><figcaption><b>08</b><span>plex.tv unreachable: Płyń's status overlay with Try again. The libraries still work.</span></figcaption><img src="shots/home-err.jpg" alt="Discover unreachable state" width="1920" height="1080"></figure>
+  <figure><figcaption><b>09</b><span>No shelves came back: the empty state with Refresh.</span></figcaption><img src="shots/home-empty.jpg" alt="Discover empty state" width="1920" height="1080"></figure>
+
+  <h2>3 · Search → On Plex</h2>
+  <figure><figcaption><b>10</b><span>Server results are unchanged; On Plex follows them (real <code>/library/search</code> results for "dune").</span></figcaption><img src="shots/search-1.jpg" alt="Search for dune with the keyboard up" width="1920" height="1080"></figure>
+  <figure><figcaption><b>11</b><span>No server match: On Plex is the first shelf and shows above the keyboard.</span></figcaption><img src="shots/search-2.jpg" alt="Search for hold with only On Plex results" width="1920" height="1080"></figure>
+  <figure><figcaption><b>12</b><span>Keyboard down: the On Plex shelf.</span></figcaption><img src="shots/search-3.jpg" alt="On Plex shelf focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>13</b><span>Hold OK: Add to Watchlist and Go to details only.</span></figcaption><img src="shots/search-4.jpg" alt="Hold menu on a search result" width="1920" height="1080"></figure>
+
+  <h2>4 · Detail for a title not on your servers</h2>
+  <figure><figcaption><b>14</b><span>Play Trailer is the primary pill with the Watchlist disc next to it; the status sits in the facts line.</span></figcaption><img src="shots/detail-1.jpg" alt="Detail hero for Dune: Part Two" width="1920" height="1080"></figure>
+  <figure><figcaption><b>15</b><span>After 2 s the trailer plays behind the hero: the title moves top left and the Full screen hint shows; Up enters full-trailer mode.</span></figcaption><img src="shots/detail-2.jpg" alt="Trailer playing behind the hero" width="1920" height="1080"></figure>
+  <figure><figcaption><b>16</b><span>The Watchlist disc, focused and filled after adding.</span></figcaption><img src="shots/detail-3.jpg" alt="Watchlist disc focused and on" width="1920" height="1080"></figure>
+  <figure><figcaption><b>17</b><span>Down: Cast &amp; Crew from the real credits, with the compact title on top.</span></figcaption><img src="shots/detail-4.jpg" alt="Cast and Crew section" width="1920" height="1080"></figure>
+  <figure><figcaption><b>18</b><span>Extras: the title's trailers as 420×236 cards.</span></figcaption><img src="shots/detail-5.jpg" alt="Extras section" width="1920" height="1080"></figure>
+  <figure><figcaption><b>19</b><span>The Dune Collection, then Titles You Might Like on Plex, both from <code>/related</code>.</span></figcaption><img src="shots/detail-6.jpg" alt="Collection and related sections" width="1920" height="1080"></figure>
+  <figure><figcaption><b>20</b><span>No trailer yet (The Beekeeper 2 has no extras): Add to Watchlist becomes the primary pill, and the status reads Coming 13 January.</span></figcaption><img src="shots/detail-7.jpg" alt="Detail for an upcoming title with no trailer" width="1920" height="1080"></figure>
+
+  <h2>5 · Person &amp; Filmography</h2>
+  <figure><figcaption><b>21</b><span>A person with local titles: Movies first, then Known For.</span></figcaption><img src="shots/person-1.jpg" alt="Person screen with a local Movies shelf" width="1920" height="1080"></figure>
+  <figure><figcaption><b>22</b><span>Known For from <code>/library/people/{id}/related</code>, as posters; the caption is his role on the title.</span></figcaption><img src="shots/person-2.jpg" alt="Known For shelf focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>23</b><span>Featured Videos: 16:9 clips (interviews, behind the scenes) with the film they belong to.</span></figcaption><img src="shots/person-3.jpg" alt="Featured Videos shelf focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>24</b><span>A Discover-only person, with none of his titles on a server: Known For leads, so the page is never empty.</span></figcaption><img src="shots/person-4.jpg" alt="Person with no local titles" width="1920" height="1080"></figure>
+  <figure><figcaption><b>25</b><span>Filmography: every row opens a Detail. Sicario isn't on a server, so its sub-line is the role only.</span></figcaption><img src="shots/film-1.jpg" alt="Filmography with a catalog-only row focused" width="1920" height="1080"></figure>
+  <figure><figcaption><b>26</b><span>Dune is on a server: its sub-line keeps the server name.</span></figcaption><img src="shots/film-2.jpg" alt="Filmography with an on-server row focused" width="1920" height="1080"></figure>
+
+  <p class="foot">Poster art is drawn, not fetched; titles fall back to type as the app does. Which titles sit on a server ("Demo Library": Dune 2021 and Arrival, Home Alone, Die Hard and Dune 1984 in progress) is made up, as is the filmography credit count. Search hides the server's copies from On Plex. Live source: <a href="screens.html">screens.html</a>.</p>
+</div>
+</body>
+</html>

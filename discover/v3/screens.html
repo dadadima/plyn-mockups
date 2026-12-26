@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Płyń Discover v3 screens</title>
+<link rel="stylesheet" href="../../tokens/plyn-tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Every v3 screen at 1920 x 1080. Colours and type sizes come from ../../tokens/plyn-tokens.css (generated from
+   theme.rs and gfx/tokens.rs by tools/design-tokens-css.py); geometry from the screens' Rust sources (cited inline).
+   #shot-<id> draws one screen alone, for export. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #121316; color: var(--plyn-text-primary); font-family: "Inter", system-ui, sans-serif; }
+.list { display: grid; gap: 40px; padding: 40px; }
+.list h2 { margin: 0 0 10px; font: 600 20px/1.3 "Inter", sans-serif; color: var(--plyn-text-secondary); }
+.frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--plyn-surface-app); }
+.scr { position: absolute; inset: 0; overflow: hidden; background: var(--plyn-surface-app); }
+.scr * { position: absolute; }
+.scr br { position: static; }
+.ic { display: inline-grid; place-items: center; position: static !important; flex: none; }
+.ic svg { position: static !important; width: 100%; height: 100%; display: block; }
+.row-flex { display: flex; align-items: center; }
+.row-flex > * { position: static; }
+
+/* top bar */
+.chip { left: 96px; top: 54px; width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(var(--plyn-tab-glass-top), var(--plyn-tab-glass-bot)); border: 1px solid var(--plyn-glass-rim); display: grid; place-items: center; color: var(--plyn-text-primary); }
+.strip { left: 50%; top: 54px; transform: translateX(-50%); height: 76px; border-radius: 38px; display: flex; align-items: center; gap: 2px; padding: 0 8px; background: linear-gradient(var(--plyn-tab-glass-top), var(--plyn-tab-glass-bot)); border: 1px solid var(--plyn-glass-rim); }
+.strip > span { position: static; }
+.tab { padding: 0 26px; height: 60px; border-radius: 30px; font-size: var(--plyn-size-body); font-weight: 500; color: var(--plyn-control-text-rest); display: flex; align-items: center; }
+.tabi { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: var(--plyn-control-text-rest); margin-left: 8px; }
+.tabi.cur { background: var(--plyn-overlay-focus-pill); color: var(--plyn-text-primary); }
+.tabi.foc { background: var(--plyn-accent); color: var(--plyn-accent-ink); transform: scale(1.07); }
+.capsule { left: 76px; top: 48px; height: 54px; padding: 0 26px; border-radius: 27px; background: linear-gradient(var(--plyn-hint-glass-top), var(--plyn-hint-glass-bot)); border: 1px solid var(--plyn-glass-rim); color: var(--plyn-text-primary); font-size: var(--plyn-size-label); display: flex; align-items: center; white-space: nowrap; }
+.topfade { left: 0; right: 0; top: 0; height: 170px; background: linear-gradient(var(--plyn-surface-app) 0, var(--plyn-surface-app) 90px, rgba(44, 44, 46, 0) 170px); }
+.ph { left: 96px; top: 148px; height: 56px; display: flex; align-items: center; font-size: var(--plyn-size-body); font-weight: 600; color: var(--plyn-text-primary); white-space: nowrap; }
+
+/* shelves (ui/src/card_row.rs RowStyle::HOME 250x375 r14 gap 30, EPISODE 420x236 r14 gap 28, CAST 190 gap 40) */
+.head { left: 96px; font-size: var(--plyn-size-headline); font-weight: 700; line-height: 40px; color: var(--plyn-text-heading); white-space: nowrap; display: flex; align-items: baseline; gap: 12px; }
+.head * { position: static; }
+.head .n { font-weight: 400; color: var(--plyn-text-secondary); }
+.tile, .still { overflow: hidden; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 4px 11px rgba(0, 0, 0, 0.34); }
+.tile { width: 250px; height: 375px; }
+.still { width: 420px; height: 236px; }
+/* focus: the pop, the lit-glass edge (white light only: inner glow 12 px at 0.08, top band 6 px at 0.12, bottom 4 px at 0.06,
+   rim rising to 0.45 at the top, 160° gloss), and the focused shadow 44 / 18 / 0.50 (gfx/tokens.rs, theme.rs) */
+.tile.f, .still.f { transform: scale(1.09); z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 0 12px rgba(255, 255, 255, 0.08), inset 0 6px 4px -4px rgba(255, 255, 255, 0.45), inset 0 -4px 4px -3px rgba(255, 255, 255, 0.06), 0 18px 44px rgba(0, 0, 0, 0.5); }
+.tile.f .art::after, .still.f .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 34%); }
+.skel { width: 250px; height: 375px; border-radius: 14px; background: linear-gradient(var(--plyn-skeleton-top), var(--plyn-skeleton-bot)); }
+.art { inset: 0; }
+.ttl { left: 0; right: 0; bottom: 50px; padding: 0 16px; text-align: center; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); line-height: 1.04; }
+.ttl small { position: static; display: block; font-size: 0.42em; letter-spacing: 0.32em; margin-top: 12px; font-weight: 600; text-transform: uppercase; }
+.ttl.spaced { font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; padding-left: calc(16px + 0.3em); }
+.ttl.heavy { font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; }
+.ttl.plain { font-weight: 700; }
+.still .ttl { bottom: 34px; text-align: left; padding: 0 28px; }
+.still .ttl.spaced { padding-left: 28px; }
+.still .shade { left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5)); }
+.cred { left: 30px; right: 30px; bottom: 16px; display: grid; gap: 5px; }
+.cred i { position: static; display: block; height: 3px; background: rgba(255, 255, 255, 0.26); border-radius: 2px; }
+.cred i:nth-child(2) { margin: 0 18px; }
+.cred i:nth-child(3) { margin: 0 58px; }
+.prog { left: 0; bottom: 0; height: 6px; background: var(--plyn-prim-amber-500); }
+/* the watched mark: a top-right corner veil (104/250 of the width, black 0.55) and a 24 px tick inset 12 (widgets.rs) */
+.veil { top: 0; right: 0; width: 42%; aspect-ratio: 1; background: radial-gradient(circle at 100% 0, var(--plyn-tile-mark-veil) 0, rgba(0, 0, 0, 0) 70%); }
+.tick { top: 12px; right: 12px; width: 24px; height: 24px; color: var(--plyn-tile-mark-ink); filter: drop-shadow(0 2px 3.5px var(--plyn-tile-mark-shadow)); }
+/* the focused caption: one detail line, CAPTION 24 at white 0.82, centred, 30 below the card's unscaled bottom (card_row.rs) */
+.cap { text-align: center; font-size: var(--plyn-size-caption); line-height: 28px; color: var(--plyn-caption-detail-ink); white-space: nowrap; }
+
+/* hold menu (ui/src/menu.rs, table.rs): radius 28, rows 60, icon 26 at x+32, label at x+80, focused pill inset 12 */
+.scrim { inset: 0; background: rgba(5, 5, 8, 0.3); }
+.menu { padding: 9px 0; border-radius: 28px; background: linear-gradient(var(--plyn-menu-glass-field-top), var(--plyn-menu-glass-field-bot)); border: 1px solid var(--plyn-glass-rim); box-shadow: 0 30px 70px var(--plyn-menu-shadow); }
+.menu .r { position: relative; height: 60px; display: flex; align-items: center; font-size: var(--plyn-size-body); color: var(--plyn-text-primary); white-space: nowrap; padding: 0 40px 0 80px; }
+.menu .r .ic { position: absolute !important; left: 35px; }
+.menu .r span { position: static; }
+.menu .r.on::before { content: ""; position: absolute; left: 12px; right: 12px; top: 3px; bottom: 3px; border-radius: 16px; background: var(--plyn-accent); }
+.menu .r.on { color: var(--plyn-accent-ink); }
+.menu .r.on > * { z-index: 1; }
+
+/* search */
+.q { left: 96px; top: 136px; font-size: var(--plyn-size-hero); font-weight: 700; line-height: 88px; letter-spacing: -0.01em; display: flex; align-items: center; white-space: nowrap; }
+.q > i { position: static; display: inline-block; width: 5px; height: 54px; background: var(--plyn-text-primary); margin-left: 6px; border-radius: 1px; }
+.scope { left: 96px; top: 232px; font-size: var(--plyn-size-caption); line-height: 32px; color: var(--plyn-text-secondary); white-space: nowrap; }
+.kb { left: 0; right: 0; top: 756px; bottom: 0; background: linear-gradient(#1d1e21, #151619); box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 26px; }
+.kb * { position: static; }
+.kr { display: flex; gap: 10px; }
+.k { width: 118px; height: 58px; border-radius: 10px; background: #2c2e32; color: var(--plyn-prim-cool-150); font-size: 27px; display: grid; place-items: center; }
+.k.on { background: var(--plyn-accent); color: var(--plyn-accent-ink); }
+.fade { left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(var(--plyn-surface-app) 0, var(--plyn-surface-app) 140px, rgba(44, 44, 46, 0) 292px); }
+
+/* status overlay (widgets.rs StatusOverlay): glyph 112 at y 384, verdict TITLE 40 cap top 540, reason BODY 28 960 wide, pills 60 */
+.st-glyph { left: 904px; top: 384px; width: 112px; height: 112px; color: var(--plyn-text-secondary); }
+.st-verdict { left: 0; right: 0; top: 530px; text-align: center; font-size: var(--plyn-size-title); font-weight: 700; color: var(--plyn-text-primary); }
+.st-reason { left: 480px; width: 960px; top: 600px; text-align: center; font-size: var(--plyn-size-body); line-height: 40px; color: var(--plyn-text-secondary); }
+.st-empty { left: 0; right: 0; top: 500px; text-align: center; font-size: var(--plyn-size-body); color: var(--plyn-text-primary); }
+.pill { height: 60px; border-radius: 30px; padding: 0 34px 0 28px; display: flex; align-items: center; gap: 12px; font-size: var(--plyn-size-body); font-weight: 600; white-space: nowrap; background: var(--plyn-control-idle-fill); color: var(--plyn-control-idle-ink); box-shadow: 0 4px 11px rgba(0, 0, 0, 0.34); }
+.pill > * { position: static; }
+.pill.foc { background: linear-gradient(#fbfcfd, #eef0f2); color: var(--plyn-accent-ink); transform: scale(1.07); box-shadow: 0 5px 32px rgba(0, 0, 0, 0.34), 0 1px 6px rgba(0, 0, 0, 0.2); }
+.pill.min { min-width: 224px; justify-content: center; }
+.disc { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--plyn-control-idle-fill); color: var(--plyn-control-idle-ink); box-shadow: 0 4px 11px rgba(0, 0, 0, 0.34); }
+.disc.foc { background: linear-gradient(#fbfcfd, #eef0f2); color: var(--plyn-accent-ink); transform: scale(1.07); }
+
+/* detail hero (ui/src/detail_layout.rs): title foot 566, meta 582, ratings 624, synopsis 694, facts 790, buttons 838 */
+.bd { inset: 0; }
+.bd-shade { inset: 0; background: linear-gradient(90deg, rgba(5, 5, 8, 0.86) 0, rgba(5, 5, 8, 0.6) 36%, rgba(5, 5, 8, 0) 66%), linear-gradient(0deg, rgba(5, 5, 8, 0.82) 0, rgba(5, 5, 8, 0.35) 28%, rgba(5, 5, 8, 0) 52%); }
+.d-title { left: 96px; font-size: var(--plyn-size-display); font-weight: 700; line-height: 51px; color: var(--plyn-hero-ink-primary); white-space: nowrap; }
+.d-meta { left: 96px; top: 568px; height: 34px; gap: 14px; font-size: var(--plyn-size-caption); color: var(--plyn-text-primary); white-space: nowrap; }
+.d-meta .dot { color: var(--plyn-text-separator); }
+.d-rate { left: 96px; top: 612px; gap: 22px; font-size: var(--plyn-size-caption); color: var(--plyn-text-primary); white-space: nowrap; }
+.d-rate .m { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; font-weight: 800; color: #fff; }
+.d-syn { left: 96px; width: 943px; font-size: var(--plyn-size-label); line-height: 36px; color: rgba(255, 255, 255, 0.65); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.d-facts { left: 96px; gap: 14px; font-size: var(--plyn-size-caption); color: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+.d-facts .dot { color: var(--plyn-text-separator); }
+.d-credits { left: 1264px; width: 560px; text-align: right; font-size: var(--plyn-size-caption); line-height: 32px; color: rgba(255, 255, 255, 0.7); }
+.d-credits b { position: static; font-weight: 400; color: rgba(255, 255, 255, 0.5); }
+.d-actions { left: 96px; gap: 20px; }
+.d-hint { left: 0; right: 0; top: 64px; text-align: center; font-size: var(--plyn-size-micro); color: rgba(255, 255, 255, 0.84); }
+.compact { left: 0; right: 0; top: 72px; text-align: center; font-size: var(--plyn-size-title); font-weight: 700; color: var(--plyn-text-primary); }
+.cast { width: 190px; height: 190px; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 4px 11px rgba(0, 0, 0, 0.34); }
+.cast.f { transform: scale(1.13); z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 6px 4px -4px rgba(255, 255, 255, 0.45), 0 18px 44px rgba(0, 0, 0, 0.5); }
+.cast .init { inset: 0; display: grid; place-items: center; font-size: 56px; font-weight: 300; color: rgba(255, 255, 255, 0.85); letter-spacing: 0.04em; }
+.cname { width: 230px; text-align: center; font-size: var(--plyn-size-label); color: var(--plyn-text-secondary); white-space: nowrap; }
+.cname.f { color: var(--plyn-text-primary); font-weight: 700; }
+.crole { width: 230px; text-align: center; font-size: var(--plyn-size-caption); color: var(--plyn-text-tertiary); white-space: nowrap; }
+
+/* person (screens/src/person.rs) */
+.portrait { left: 96px; top: 54px; width: 320px; height: 320px; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.p-name { left: 480px; top: 46px; font-size: var(--plyn-size-display); font-weight: 700; line-height: 58px; color: var(--plyn-text-primary); white-space: nowrap; }
+.p-roles { left: 480px; top: 128px; font-size: var(--plyn-size-label); color: var(--plyn-text-secondary); white-space: nowrap; }
+.p-life { left: 480px; top: 178px; font-size: var(--plyn-size-caption); color: var(--plyn-text-secondary); white-space: nowrap; }
+.p-bio { left: 480px; top: 250px; width: 1344px; font-size: var(--plyn-size-body); line-height: 40px; color: var(--plyn-text-reading); }
+.p-film { left: 476px; top: 382px; height: 60px; padding: 0 20px; border-radius: 30px; gap: 10px; font-size: var(--plyn-size-headline); font-weight: 700; color: var(--plyn-text-heading); white-space: nowrap; }
+.p-film .n { font-weight: 400; color: var(--plyn-text-secondary); }
+
+/* filmography (screens/src/filmography.rs + ui/src/table.rs): rows 98, focused pill inset 12 / 3, radius 16 */
+.crumb { left: 96px; top: 70px; gap: 10px; font-size: var(--plyn-size-label); color: var(--plyn-text-secondary); white-space: nowrap; }
+.f-title { left: 96px; top: 112px; font-size: var(--plyn-size-display); font-weight: 700; color: var(--plyn-text-primary); }
+.f-copy { left: 96px; top: 184px; width: 520px; font-size: var(--plyn-size-label); line-height: 36px; color: var(--plyn-text-secondary); }
+.f-tabs { left: 748px; top: 142px; height: 60px; gap: 8px; }
+.f-tabs span { height: 60px; padding: 0 24px; border-radius: 30px; display: flex; align-items: center; font-size: var(--plyn-size-body); color: var(--plyn-control-text-rest); }
+.f-tabs span.sel { background: var(--plyn-overlay-focus-pill); color: var(--plyn-text-primary); }
+.f-row { left: 748px; width: 1076px; height: 98px; }
+.f-row.on::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; bottom: 3px; border-radius: 16px; background: var(--plyn-accent); }
+.f-row .t { left: 24px; top: 14px; font-size: var(--plyn-size-headline); font-weight: 700; color: var(--plyn-text-primary); white-space: nowrap; }
+.f-row .s { left: 24px; top: 56px; font-size: var(--plyn-size-caption); color: var(--plyn-text-tertiary); white-space: nowrap; }
+.f-row .y { right: 70px; top: 32px; font-size: var(--plyn-size-label); font-weight: 700; color: var(--plyn-text-tertiary); }
+.f-row .c { right: 24px; top: 34px; width: 30px; height: 30px; color: var(--plyn-text-tertiary); }
+.f-row.on .t, .f-row.on .s, .f-row.on .y, .f-row.on .c { color: var(--plyn-accent-ink); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var ICON = {
+    person: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20.5c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5z" fill="currentColor"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    bookmarkFill: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L20.5 20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z" fill="currentColor"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    slash: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    right: '<svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    left: '<svg viewBox="0 0 24 24"><path d="M14 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    up: '<svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.2 4.7 4.7 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  };
+  function ic(n, s) { return '<span class="ic" style="width:' + s + 'px;height:' + s + 'px">' + ICON[n] + '</span>'; }
+  function artBg(c) {
+    return 'radial-gradient(120% 70% at 70% 16%, ' + c[2] + 'cc 0%, transparent 56%),' +
+      'radial-gradient(150% 62% at 18% 112%, ' + c[1] + ' 32%, transparent 72%),' +
+      'linear-gradient(165deg, ' + c[0] + ' 0%, ' + c[1] + ' 100%)';
+  }
+  function fit(art, st, width, max) {
+    var longest = art.replace(/<small>.*<\/small>/, '').replace(/&amp;/g, '&').split('<br>').reduce(function (m, s) { return Math.max(m, s.length); }, 0);
+    var perChar = st === 'spaced' ? 0.98 : st === 'heavy' ? 0.74 : 0.6;
+    return Math.min(max, Math.floor(width / (Math.max(longest, 1) * perChar)));
+  }
+  var PAL = [['#b3262d', '#3a0a0d', '#ffd9a0'], ['#2c5a8a', '#0b1a2e', '#f6e6b0'], ['#7a5a3a', '#22170e', '#e8d2b0'], ['#2f7a3a', '#0c2410', '#ffe2e2'],
+    ['#6f6a60', '#1e1c18', '#f0e6cc'], ['#9a2a3a', '#2a0a10', '#ffe0b0'], ['#3a4a6a', '#0e1220', '#e85a3a'], ['#2a3aa0', '#120a30', '#e05ac0'],
+    ['#1e6a6a', '#06201f', '#8fe0d0'], ['#c8862e', '#2a1a0a', '#ffe0a0'], ['#4a5a5a', '#101616', '#c8d8d8'], ['#8a2f8f', '#e4643a', '#ffd84a'],
+    ['#3a2a5a', '#0a0614', '#e8e0ff'], ['#d0701a', '#2a1004', '#ffd080'], ['#5a6a72', '#141a1e', '#dfe8ea'], ['#2a8a7a', '#08241e', '#e0fff4']];
+  var STYLES = ['heavy', 'plain', 'spaced'];
+  function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  function wrap(words, max) {
+    var lines = [], cur = '';
+    words.split(' ').forEach(function (w) { if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; } else { cur = cur ? cur + ' ' + w : w; } });
+    if (cur) lines.push(cur);
+    while (lines.length > 3) lines[lines.length - 2] += ' ' + lines.pop();
+    return lines;
+  }
+  function T(t, y, extra) {
+    var h = hash(t), o = { t: t, y: y, c: PAL[h % PAL.length], st: STYLES[(h >> 4) % 3] };
+    var clean = t.replace(/\s*\(.*\)\s*$/, '').trim(), parts = clean.split(/:\s+/);
+    var words = parts[0], lines = wrap(words, 11);
+    o.art = lines.join('<br>') + (parts[1] ? '<small>' + parts.slice(1).join(': ') + '</small>' : '');
+    if (o.st === 'spaced' && (words.length > 11 || lines.length > 1)) o.st = 'heavy';
+    for (var k in extra || {}) o[k] = extra[k];
+    return o;
+  }
+  function hm(sec) { var m = Math.round(sec / 60); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm'; }
+
+  /* ---- real Plex data (discover.provider.plex.tv, 2026-12-26) ---- */
+  var newTrailers = [
+    T('Sunshine Girls', 2026, { cap: 'Season 1 · Dec 15' }), T('P-Valley', 2026, { cap: 'Season 3 · Dec 4' }),
+    T('When Calls the Heart', 2027, { cap: 'Season 14 · Jan 3' }), T('Ludwig', 2026, { cap: 'Series 2 · Aug 20' }),
+    T('Will Trent', 2027, { cap: 'Season 5 · Jan 5' }), T('3 Body Problem', 2027, { cap: 'Season 2 · Jan 13' })];
+  var wolfListed = [T('An American Werewolf in Paris', 1997), T('The Order', 2019), T('The Brothers Grimm', 2005), T('Red Riding Hood', 2011),
+    T('Underworld', 2003), T('The Twilight Saga: New Moon', 2009), T('Ginger Snaps', 2000)];
+  var trendingServices = [T('Trading Places', 1983, { cap: '1983 · ' + hm(6960) }), T('Home Alone', 1990, { mark: 1, cap: '1990 · 1h 43m' }), T('The Odyssey', 2026, { cap: '2026 · ' + hm(10380) }),
+    T('Home Alone 2: Lost in New York', 1992, { cap: '1992 · 2h' }), T('Dune: Part Two', 2024, { cap: '2024 · ' + hm(10020) }), T('The Grinch', 2018, { cap: '2018 · 1h 25m' }),
+    T('How the Grinch Stole Christmas', 2000, { cap: '2000 · 1h 45m' }), T('Die Hard', 1988, { prog: 0.65, cap: '1988 · 2h 12m' }),
+    T("Mickey's Christmas Carol", 1983, { cap: '1983 · 26m' }), T("Harry Potter and the Sorcerer's Stone", 2001, { cap: '2001 · 2h 32m' }),
+    T('A Christmas Carol', 2009, { cap: '2009 · 1h 36m' }), T('The Polar Express', 2004, { cap: '2004 · 1h 40m' })];
+  var santasList = [T('Single All the Way', 2021), T('This Christmas', 2007), T("The Bishop's Wife", 1947), T('A Very Murray Christmas', 2015),
+    T('Happy Christmas', 2014), T('Gremlins', 1984), T('The Muppet Christmas Carol', 1992)];
+  var trendingTrailers = [T('Heal with the Princess of Wales', 2026, { cap: 'Special · Nov 29' }), T('The Legend of Zelda', 2027, { cap: 'Trailer · Apr 28, 2027' }),
+    T('Will Trent', 2027, { cap: 'Season 5 · Jan 5' }), T('The Exorcist: Martyrs', 2027, { cap: 'Trailer · Mar 11, 2027' }),
+    T('Avengers: Doomsday', 2026, { cap: 'Trailer · Dec 16' }), T('The Masked Singer', 2027, { cap: 'Season 15 · Jan 6' })];
+  var mostWatchlisted = [T('Harry Potter', 2026, { cap: '2026 · 1 season' }), T('Avengers: Doomsday', 2026, { cap: '2026 · 2h 32m' }), T('The Further Mis-Adventures of Cliff Booth', 2026),
+    T('Avengers: Doomsday World Premiere', 2026), T('Sex', 2020), T('Home Alone', 1990, { mark: 1, cap: '1990 · 1h 43m' }), T('Dune: Part Three', 2026)];
+
+  /* ---- blocks ---- */
+  function chrome(cur, foc) {
+    function pill(n, key) { return '<span class="tabi' + (cur === key ? ' cur' : '') + (foc === key ? ' foc' : '') + '">' + ic(n, 32) + '</span>'; }
+    return '<div class="chip">' + ic('person', 32) + '</div><div class="strip"><span class="tab">Home</span><span class="tab">Movies</span><span class="tab">TV Shows</span>' +
+      pill('bookmark', 'watchlist') + pill('compass', 'discover') + pill('search', 'search') + '</div>';
+  }
+  function tucked(label) { return '<div class="topfade"></div><div class="capsule">' + label + '</div>'; }
+  function poster(t, x, y, f) {
+    return '<div class="tile' + (f ? ' f' : '') + '" style="left:' + x + 'px;top:' + y + 'px">' +
+      '<div class="art" style="background:' + artBg(t.c) + '"><div class="ttl ' + t.st + '" style="font-size:' + fit(t.art, t.st, 208, t.st === 'plain' ? 34 : 40) + 'px">' + t.art + '</div><div class="cred"><i></i><i></i><i></i></div></div>' +
+      (t.prog ? '<div class="prog" style="width:' + (t.prog * 100) + '%"></div>' : '') +
+      (t.mark ? '<div class="veil"></div><div class="tick">' + ic('check', 24) + '</div>' : '') + '</div>';
+  }
+  function still(t, x, y, f) {
+    var art = t.art.replace(/<br>/g, ' ');
+    if (t.stillArt) art = t.stillArt;
+    return '<div class="still' + (f ? ' f' : '') + '" style="left:' + x + 'px;top:' + y + 'px">' +
+      '<div class="art" style="background:' + artBg(t.c) + '"></div><div class="shade"></div><div class="ttl ' + t.st + '" style="font-size:' + fit(art, t.st, 360, 44) + 'px">' + art + '</div></div>';
+  }
+  function capLine(t, x, w, top) { return '<div class="cap" style="left:' + (x - 60) + 'px;width:' + (w + 120) + 'px;top:' + top + 'px">' + (t.cap || (t.y + '')) + '</div>'; }
+  function shelf(o) {
+    var kind = o.kind || 'poster', w = kind === 'still' ? 420 : 250, gap = kind === 'still' ? 28 : 30, h = kind === 'still' ? 236 : 375;
+    var out = '<div class="head" style="top:' + o.y + 'px">' + o.head + (o.count ? '<span class="n">· ' + o.count + '</span>' : '') + '</div>';
+    var off = o.offset || 0, n = o.tiles.length;
+    o.tiles.forEach(function (t, i) {
+      var x = 96 + (w + gap) * (i - off), f = i === o.focus;
+      if (x < -w - 40 || x > 1960) return;
+      out += (kind === 'still' ? still : poster)(t, x, o.y + 60, f);
+      if (f && o.cap !== false) out += capLine(t, x, w, o.y + 60 + h + 30);
+    });
+    for (var k = 0; k < (o.skeletons || 0); k++) {
+      var sx = 96 + (w + gap) * (n + k - off);
+      if (sx < 1960) out += '<div class="skel" style="left:' + sx + 'px;top:' + (o.y + 60) + 'px"></div>';
+    }
+    return out;
+  }
+  /* placement: card right edge + 24, y = card top (menu.rs) */
+  function menu(cardX, cardW, cardTop, rows) {
+    return '<div class="scrim"></div><div class="menu" style="left:' + (cardX + cardW + 24) + 'px;top:' + cardTop + 'px">' + rows.map(function (r) {
+      return '<div class="r' + (r.on ? ' on' : '') + '">' + ic(r.ic, 26) + '<span>' + r.label + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function hold(on) { return [{ ic: on ? 'bookmarkFill' : 'bookmark', label: on ? 'Remove from Watchlist' : 'Add to Watchlist', on: 1 }, { ic: 'info', label: 'Go to details' }]; }
+  function keyboard() {
+    var rows = [['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'], ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', "'"], ['⇧', 'z', 'x', 'c', 'v', 'b', 'n', 'm', '⌫', 'Done']];
+    return '<div class="kb">' + rows.map(function (r) {
+      return '<div class="kr">' + r.map(function (k) { return '<span class="k' + (k === 'e' ? ' on' : '') + '"' + (k === 'Done' ? ' style="font-size:24px"' : '') + '>' + k + '</span>'; }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
+  function page(inner, y) { return '<div style="inset:0;transform:translateY(' + (-y) + 'px)">' + inner + '</div>'; }
+
+  /* ---- Discover home: /hubs/sections/home in server order (Your Selected Services and the Browse by Genre / Award /
+     Decade buttons are skipped for v1). Pitch: heading, cards 60 below, the focused band, 22 between shelves. ---- */
+  var Y = { trailers: 244, wolf: 654, services: 1174, santa: 1694, ttrailers: 2214, watchlisted: 2624 };
+  function home(f) {
+    f = f || {};
+    return shelf({ y: Y.trailers, head: 'New Trailers', tiles: newTrailers, kind: 'still', focus: f.trailers }) +
+      shelf({ y: Y.wolf, head: 'Most Wolf-Listed', tiles: wolfListed, focus: f.wolf }) +
+      shelf({ y: Y.services, head: 'Trending on Your Services', tiles: trendingServices, focus: f.services, offset: f.servicesOffset, skeletons: f.servicesOffset ? 3 : 0 }) +
+      shelf({ y: Y.santa, head: 'Santa’s Nice List', tiles: santasList, focus: f.santa }) +
+      shelf({ y: Y.ttrailers, head: 'Trending Trailers', tiles: trendingTrailers, kind: 'still', focus: f.ttrailers }) +
+      shelf({ y: Y.watchlisted, head: 'Most Watchlisted This Week', tiles: mostWatchlisted, focus: f.watchlisted });
+  }
+  function homeAt(scroll, f, extra) {
+    if (!scroll) return home(f) + '<div class="ph">Discover</div>' + chrome('discover', f.strip ? 'discover' : null) + (extra || '');
+    return page(home(f), scroll) + tucked('Discover') + (extra || '');
+  }
+  function status(kind) {
+    var body = kind === 'empty'
+      ? '<div class="st-empty">Nothing to discover right now</div><div class="row-flex" style="left:0;right:0;top:580px;justify-content:center"><div class="pill foc min">Refresh</div></div>'
+      : '<div class="st-glyph">' + ic('cloud', 112) + '</div><div class="st-verdict">Can’t reach Plex</div>' +
+        '<div class="st-reason">Discover comes from plex.tv, not from your server, so your libraries still work. Check the TV’s connection and try again.</div>' +
+        '<div class="row-flex" style="left:0;right:0;top:724px;justify-content:center"><div class="pill foc min">Try again</div></div>';
+    return '<div class="ph">Discover</div>' + chrome('discover') + body;
+  }
+
+  /* ---- Search ---- */
+  var serverDune = [T('Dune', 2021, { mark: 1, cap: '2021 · 2h 35m', st: 'spaced', art: 'Dune' }), T('Dune', 1984, { prog: 0.42, cap: '1984 · 2h 17m', st: 'heavy', art: 'Dune' })];
+  var onPlexDune = [T('Dune: Prophecy', 2024, { cap: '2024 · 1 season' }), T('Dune: Part Three', 2026, { cap: '2026 · ' + hm(9060) }), T('Dune: Part Two', 2024, { cap: '2024 · ' + hm(10020) }),
+    T('Dune', 2000, { art: 'Frank<br>Herbert’s<br>Dune', cap: '2000 · 1 season' }), T('Children of Dune', 2003, { cap: '2003 · 1 season' }), T("Jodorowsky's Dune", 2013, { cap: '2013 · 1h 30m' })];
+  var onPlexHold = [T('The Holdovers', 2023, { cap: '2023 · 2h 13m' }), T('Hold', 2009), T('The Hold', 2025), T('Hold the Dark', 2018, { cap: '2018 · 2h 5m' }), T('Hold Your Breath', 2024)];
+  function search(o) {
+    o = o || {};
+    var inner = '<div class="q">dune' + (o.typing ? '<i></i>' : '') + '</div><div class="scope">Searching Demo Library and Plex</div>' +
+      shelf({ y: 300, head: 'Movies', count: '2 results', tiles: serverDune, cap: false }) +
+      shelf({ y: 770, head: 'On Plex', tiles: onPlexDune, focus: o.typing ? -1 : 0 });
+    var sy = o.typing ? 0 : 470;
+    return page(inner, sy) + (sy ? '<div class="fade"></div>' : '') + chrome('search') + (o.typing ? keyboard() : '') + (o.menu || '');
+  }
+  function searchMissing() {
+    return '<div class="q">hold<i></i></div><div class="scope">Nothing on Demo Library, showing Plex</div>' +
+      shelf({ y: 300, head: 'On Plex', tiles: onPlexHold }) + chrome('search') + keyboard();
+  }
+
+  /* ---- Detail for a title no server holds (Dune: Part Two, real metadata, credits, extras and related) ---- */
+  var desert = 'radial-gradient(circle at 76% 28%, #fff0c8 0, #f6c069 5%, rgba(246,192,105,0) 18%),' +
+    'radial-gradient(ellipse 72% 30% at 82% 100%, #3b1a0c 0 60%, rgba(59,26,12,0) 61%),' +
+    'radial-gradient(ellipse 95% 36% at 22% 110%, #2a1208 0 60%, rgba(42,18,8,0) 61%),' +
+    'radial-gradient(ellipse 60% 22% at 58% 92%, #5a2810 0 58%, rgba(90,40,16,0) 60%),' +
+    'linear-gradient(180deg, #d27a34 0%, #9a4218 42%, #55200c 74%, #231008 100%)';
+  var frame = 'radial-gradient(ellipse 40% 60% at 64% 46%, #ffd9a0 0, #c87a3a 30%, rgba(200,122,58,0) 62%),' +
+    'linear-gradient(180deg, #2a1608 0%, #6a3410 50%, #1a0c06 100%)';
+  var cast = [['Timothée Chalamet', 'Paul Atreides'], ['Zendaya', 'Chani'], ['Rebecca Ferguson', 'Jessica'], ['Javier Bardem', 'Stilgar'],
+    ['Josh Brolin', 'Gurney Halleck'], ['Austin Butler', 'Feyd-Rautha'], ['Florence Pugh', 'Princess Irulan'], ['Dave Bautista', 'Rabban']];
+  var extras = [T('Dune: Part Two', 2023, { cap: 'Trailer · 2:24' }), T('Dune: Part Two', 2023, { cap: 'Trailer 2 · 3:03', c: PAL[6] }), T('Dune: Part Two', 2023, { cap: 'Trailer 3 · 2:40', c: PAL[13] }),
+    T('Dune: Part Two', 2023, { cap: 'Extended Trailer · 10:01', c: PAL[1] }), T('Dune: Part Two', 2023, { cap: 'UK Trailer 1 · 2:24', c: PAL[9] })];
+  var collection = [T('Dune', 2021, { mark: 1, cap: '2021 · 2h 35m', st: 'spaced', art: 'Dune' }), T('Dune: Part Two', 2024, { cap: '2024 · 2h 47m' }), T('Dune: Part Three', 2026, { cap: '2026 · 2h 31m' })];
+  var related = [T('The NeverEnding Story', 1984), T('Labyrinth', 1986), T('The Gods Must Be Crazy', 1980), T('1408', 2007), T('Drag Me to Hell', 2009), T('FernGully: The Last Rainforest', 1992), T('Air Bud', 1997)];
+  function dot() { return '<span class="dot">·</span>'; }
+  function heroText(o) {
+    o = o || {};
+    var syn = 'Paul Atreides aligns with Chani and the Fremen, fueled by a desire for retribution against those who dismantled his family. Confronted with a pivotal decision between his profound affection for an individual and the destiny of the universe, he commits to averting a dire future he alone envisions.';
+    var hasRatings = !o.noRatings, sy = hasRatings ? 694 : 656, fy = hasRatings ? 790 : 752, by = hasRatings ? 838 : 800;
+    var out = '';
+    if (!o.trailerPlaying) {
+      out += '<div class="d-title" style="top:' + (566 - 51) + 'px">' + (o.title || 'Dune: Part Two') + '</div>';
+      out += '<div class="d-meta row-flex"><span>' + (o.kind || 'Movie') + '</span>' + dot() + '<span>' + (o.genres || 'Action, Adventure') + '</span>' + dot() + '<span>' + (o.rating || 'PG-13') + '</span></div>';
+      if (hasRatings) out += '<div class="d-rate row-flex"><span class="row-flex" style="gap:10px"><span class="m" style="background:#c8342a">92</span><span>Critics</span></span><span class="row-flex" style="gap:10px"><span class="m" style="background:#d79a1e">95</span><span>Audience</span></span></div>';
+    } else {
+      out += '<div class="d-title" style="top:54px;font-size:var(--plyn-size-title);line-height:54px">Dune: Part Two</div>';
+      out += '<div class="d-hint row-flex" style="justify-content:center;gap:8px">' + ic('up', 24) + '<span>Full screen</span></div>';
+    }
+    out += '<div class="d-syn" style="top:' + (sy - 30) + 'px">' + (o.synopsis || syn) + '</div>';
+    out += '<div class="d-facts row-flex" style="top:' + (fy - 16) + 'px"><span>' + (o.facts || '2024 · 2h 47m') + '</span>' + dot() +
+      '<span class="row-flex" style="gap:10px">' + ic(o.coming ? 'clock' : 'slash', 26) + '<span>' + (o.status || 'Not on your servers') + '</span></span></div>';
+    out += '<div class="d-credits" style="top:' + (fy - 16 - 64) + 'px"><b>Directed by</b> ' + (o.director || 'Denis Villeneuve') + '<br><b>Starring</b> ' + (o.starring || 'Timothée Chalamet, Zendaya,<br>Rebecca Ferguson') + '</div>';
+    var acts = o.noTrailer
+      ? '<div class="pill min' + (o.focus === 'pill' ? ' foc' : '') + '">' + ic(o.onList ? 'bookmarkFill' : 'bookmark', 32) + '<span>' + (o.onList ? 'On Watchlist' : 'Add to Watchlist') + '</span></div>'
+      : '<div class="pill min' + (o.focus === 'pill' ? ' foc' : '') + '">' + ic('play', 32) + '<span>Play Trailer</span></div>' +
+        '<div class="disc' + (o.focus === 'disc' ? ' foc' : '') + '">' + ic(o.onList ? 'bookmarkFill' : 'bookmark', 32) + '</div>';
+    out += '<div class="d-actions row-flex" style="top:' + by + 'px">' + acts + '</div>';
+    return out;
+  }
+  function detailHero(o) {
+    o = o || {};
+    return '<div class="bd" style="background:' + (o.trailerPlaying ? frame : (o.bd || desert)) + '"></div><div class="bd-shade"></div>' + heroText(o) +
+      (o.trailerPlaying ? '' : '<div class="head" style="top:962px">Cast &amp; Crew</div>');
+  }
+  function castRow(y, focus) {
+    var out = '<div class="head" style="top:' + y + 'px">Cast &amp; Crew</div>';
+    cast.forEach(function (c, i) {
+      var x = 96 + 230 * i, f = i === focus, init = c[0].split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2);
+      out += '<div class="cast' + (f ? ' f' : '') + '" style="left:' + (x + 20) + 'px;top:' + (y + 60) + 'px;background:' + artBg(PAL[hash(c[0]) % PAL.length]) + '"><div class="init">' + init + '</div></div>';
+      out += '<div class="cname' + (f ? ' f' : '') + '" style="left:' + x + 'px;top:' + (y + 60 + 190 + 32 + (f ? 12 : 0)) + 'px">' + c[0] + '</div>';
+      out += '<div class="crole" style="left:' + x + 'px;top:' + (y + 60 + 190 + 66 + (f ? 12 : 0)) + 'px">' + c[1] + '</div>';
+    });
+    return out;
+  }
+  function detailSections(f) {
+    f = f || {};
+    var y = 152, out = '';
+    out += castRow(y, f.cast);
+    y += 392 + 22;
+    out += shelf({ y: y, head: 'Extras', tiles: extras, kind: 'still', focus: f.extras });
+    y += 60 + 236 + (f.extras != null ? 92 : 18) + 22;
+    out += shelf({ y: y, head: 'Dune Collection', tiles: collection, focus: f.collection });
+    y += 60 + 375 + (f.collection != null ? 58 : 18) + 22;
+    out += shelf({ y: y, head: 'Titles You Might Like on Plex', tiles: related, focus: f.related });
+    return out;
+  }
+  function detailScrolled(f, scroll) {
+    return page(detailSections(f), scroll || 0) + '<div class="topfade" style="height:150px"></div><div class="compact">Dune: Part Two</div>';
+  }
+
+  /* ---- Person (Denis Villeneuve: real Known For and Featured Videos) ---- */
+  var knownFor = [T('Dune', 2021, { mark: 1, cap: 'Director / Screenplay / Producer', st: 'spaced', art: 'Dune' }), T('Arrival', 2016, { prog: 0.3, cap: 'Director' }),
+    T('Dune: Part Two', 2024, { cap: 'Screenplay / Director / Producer' }), T('Prisoners', 2013, { cap: 'Director' }), T('Incendies', 2010, { cap: 'Director / Screenplay' }),
+    T('Sicario', 2015, { cap: 'Director' }), T('Enemy', 2013, { cap: 'Director' }), T('Dune: Part Three', 2026, { cap: 'Director / Screenplay / Producer' })];
+  var knownForLocalFree = knownFor.map(function (t) { var o = {}; for (var k in t) o[k] = t[k]; delete o.mark; delete o.prog; return o; });
+  var featured = [T('Prisoners', 2022, { cap: 'Behind the Scenes · Prisoners · 1:00' }), T('Sicario', 2022, { cap: 'Interview · Sicario · 0:46' }),
+    T('Sicario', 2022, { cap: 'Interview · Sicario · 0:36', c: PAL[5] }), T('Arrival', 2016, { cap: 'Behind the Scenes · Arrival · 1:10' }), T('Arrival', 2016, { cap: 'Behind the Scenes · Arrival · 1:18', c: PAL[8] })];
+  var localMovies = [T('Dune', 2021, { mark: 1, cap: '2021 · 2h 35m', st: 'spaced', art: 'Dune' }), T('Arrival', 2016, { prog: 0.3, cap: '2016 · 1h 56m' })];
+  function personHeader(o) {
+    o = o || {};
+    return '<div class="portrait" style="background:' + artBg(['#5a5048', '#1a1612', '#e8d8c0']) + '"><div class="init" style="inset:0;display:grid;place-items:center;font-size:96px;font-weight:300;color:rgba(255,255,255,.8)">DV</div></div>' +
+      '<div class="p-name">Denis Villeneuve</div><div class="p-roles">Director · Screenplay · Producer</div>' +
+      '<div class="p-life">Born 3 October 1967 · Gentilly, Québec, Canada</div>' +
+      '<div class="p-bio">Denis Villeneuve is a French-Canadian filmmaker. He has received seven Canadian Screen Awards as well as nominations for three Academy Awards, five BAFTA Awards, and two Golden Globe Awards. Villeneuve’s films have grossed more than $1.8 billion …</div>' +
+      '<div class="p-film row-flex' + (o.filmFoc ? '" style="background:var(--plyn-accent);color:var(--plyn-accent-ink)' : '') + '">Filmography <span class="n"' + (o.filmFoc ? ' style="color:#5b6069"' : '') + '>· 34</span>' + ic('right', 30) + '</div>';
+  }
+  function person(o) {
+    o = o || {};
+    var y = 476, out = personHeader(o);
+    if (o.local) {
+      out += shelf({ y: y, head: 'Movies', count: '2', tiles: localMovies, focus: o.focusLocal });
+      y += 60 + 375 + (o.focusLocal != null ? 58 : 18) + 22;
+    }
+    out += shelf({ y: y, head: 'Known For', tiles: o.local ? knownFor : knownForLocalFree, focus: o.focusKnown });
+    y += 60 + 375 + (o.focusKnown != null ? 58 : 18) + 22;
+    out += shelf({ y: y, head: 'Featured Videos', tiles: featured, kind: 'still', focus: o.focusVideos });
+    return page(out, o.scroll || 0) + (o.scroll ? '<div class="topfade" style="height:120px"></div>' : '');
+  }
+
+  /* ---- Filmography: every row opens a Detail; a credit on a server keeps its server name in the sub-line ---- */
+  var credits = [['Dune: Part Three', 2026, 'Director'], ['Dune: Part Two', 2024, 'Director'], ['Dune', 2021, 'Director', 'Demo Library'],
+    ['Blade Runner 2049', 2017, 'Director'], ['Arrival', 2016, 'Director', 'Demo Library'], ['Sicario', 2015, 'Director'], ['Enemy', 2013, 'Director'],
+    ['Prisoners', 2013, 'Director'], ['Incendies', 2010, 'Director']];
+  function filmography(focus) {
+    var t = T(credits[focus][0], credits[focus][1]);
+    var out = '<div class="crumb row-flex">' + ic('left', 26) + '<span>Denis Villeneuve</span></div><div class="f-title">Filmography</div>' +
+      '<div class="f-copy">34 credits · Newest first.</div>' +
+      '<div class="tile" style="left:96px;top:346px;width:420px;height:630px"><div class="art" style="background:' + artBg(t.c) + '"><div class="ttl ' + t.st + '" style="font-size:' + fit(t.art, t.st, 360, 64) + 'px;bottom:80px">' + t.art + '</div><div class="cred"><i></i><i></i><i></i></div></div></div>' +
+      '<div class="f-tabs row-flex"><span class="sel">Directing</span><span>Writing</span><span>Production</span></div>';
+    credits.forEach(function (c, i) {
+      var y = 233 + 98 * i;
+      out += '<div class="f-row' + (i === focus ? ' on' : '') + '" style="top:' + y + 'px"><div class="t">' + c[0] + '</div>' +
+        '<div class="s">' + c[2] + (c[3] ? ' · ' + c[3] : '') + '</div><div class="y">' + c[1] + '</div><div class="c">' + ic('right', 30) + '</div></div>';
+    });
+    return out;
+  }
+
+  var SCREENS = [
+    { id: 'nav-1', html: function () { return homeAt(0, { strip: 1 }); } },
+    { id: 'home-1', html: function () { return homeAt(0, { trailers: 0 }); } },
+    { id: 'home-2', html: function () { return homeAt(1022, { services: 0 }); } },
+    { id: 'home-3', html: function () { return homeAt(1022, { services: 9, servicesOffset: 6 }); } },
+    { id: 'home-4', html: function () { return homeAt(2062, { ttrailers: 0 }); } },
+    { id: 'home-5', html: function () { return homeAt(1022, { services: 0 }, menu(96, 250, Y.services - 1022 + 60, hold(false))); } },
+    { id: 'home-6', html: function () { return homeAt(2472, { watchlisted: 1 }, menu(96 + 280, 250, Y.watchlisted - 2472 + 60, hold(true))); } },
+    { id: 'home-err', html: function () { return status('unreachable'); } },
+    { id: 'home-empty', html: function () { return status('empty'); } },
+    { id: 'search-1', html: function () { return search({ typing: true }); } },
+    { id: 'search-2', html: searchMissing },
+    { id: 'search-3', html: function () { return search({}); } },
+    { id: 'search-4', html: function () { return search({ menu: menu(96, 250, 360, hold(false)) }); } },
+    { id: 'detail-1', html: function () { return detailHero({ focus: 'pill' }); } },
+    { id: 'detail-2', html: function () { return detailHero({ focus: 'pill', trailerPlaying: true }); } },
+    { id: 'detail-3', html: function () { return detailHero({ focus: 'disc', onList: true }); } },
+    { id: 'detail-4', html: function () { return detailScrolled({ cast: 0 }); } },
+    { id: 'detail-5', html: function () { return detailScrolled({ extras: 0 }, 414); } },
+    { id: 'detail-6', html: function () { return detailScrolled({ collection: 2 }, 414 + 60 + 236 + 18 + 22); } },
+    { id: 'detail-7', html: function () {
+      return detailHero({ focus: 'pill', noTrailer: true, noRatings: true, title: 'The Beekeeper 2', genres: 'Action, Crime', rating: 'R', coming: true,
+        status: 'Coming 13 January', facts: '2027', director: 'Timo Tjahjanto', starring: 'Jason Statham, Jeremy Irons,<br>Yara Shahidi',
+        synopsis: 'Now a wanted man, former government assassin Adam Clay continues his vendetta against those who wronged him.',
+        bd: 'radial-gradient(ellipse 50% 50% at 70% 40%, #e8a030 0, #8a4a10 34%, rgba(138,74,16,0) 66%), linear-gradient(160deg, #3a2410 0%, #120a04 70%)' });
+    } },
+    { id: 'person-1', html: function () { return person({ local: true, focusLocal: 0 }); } },
+    { id: 'person-2', html: function () { return person({ local: true, focusKnown: 5, scroll: 476 + 60 + 375 + 18 + 22 - 152 }); } },
+    { id: 'person-3', html: function () { return person({ local: true, focusVideos: 1, scroll: 476 + 60 + 375 + 18 + 22 + 60 + 375 + 18 + 22 - 152 }); } },
+    { id: 'person-4', html: function () { return person({ local: false, focusKnown: 0 }); } },
+    { id: 'film-1', html: function () { return filmography(5); } },
+    { id: 'film-2', html: function () { return filmography(2); } }
+  ];
+  window.PLYN_V3 = { SCREENS: SCREENS };
+
+  var root = document.getElementById('root');
+  var m = /^#shot-([a-z0-9-]+)$/.exec(location.hash);
+  var pick = m ? SCREENS.filter(function (s) { return s.id === m[1]; }) : SCREENS;
+  if (m) { root.innerHTML = '<div class="frame"><div class="scr">' + pick[0].html() + '</div></div>'; }
+  else {
+    root.className = 'list';
+    root.innerHTML = pick.map(function (s) { return '<section><h2>' + s.id + '</h2><div class="frame"><div class="scr">' + s.html() + '</div></div></section>'; }).join('');
+  }
+})();
+</script>
+</body>
+</html>
